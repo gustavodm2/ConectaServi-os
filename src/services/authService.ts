@@ -83,7 +83,7 @@ export async function signUpWithEmail(payload: SignUpPayload): Promise<SignUpRes
     email: payload.email.trim(),
     password: payload.password,
     options: {
-      emailRedirectTo: `${window.location.origin}/entrar`,
+      emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}entrar`,
       data: {
         full_name: payload.fullName.trim(),
         requested_role: safeRole,
@@ -164,7 +164,7 @@ export async function signOutCurrentUser(): Promise<void> {
 export async function sendPasswordResetEmail(email: string): Promise<void> {
   const client = getSupabaseClient();
   const { error } = await client.auth.resetPasswordForEmail(email.trim(), {
-    redirectTo: `${window.location.origin}/redefinir-senha`,
+    redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}redefinir-senha`,
   });
 
   if (error) {

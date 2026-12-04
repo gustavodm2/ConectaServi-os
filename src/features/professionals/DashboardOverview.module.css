@@ -1,0 +1,88 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.metricTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.metricLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.metricValue {
+  margin-top: var(--space-2);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.ratingBox {
+  margin-top: var(--space-2);
+}
+
+.iconPrimary {
+  color: var(--color-primary);
+}
+
+.iconWarning {
+  color: var(--color-warning);
+}
+
+.iconInfo {
+  color: var(--color-info);
+}
+
+.iconSuccess {
+  color: var(--color-accent);
+}
+
+.iconStar {
+  color: var(--color-star);
+}
+
+.iconMuted {
+  color: var(--color-text-muted);
+}
+
+.shortcutsCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.shortcutsTitle {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.shortcutsSubtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.shortcutsActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .metricsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

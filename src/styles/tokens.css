@@ -1,0 +1,90 @@
+/**
+ * Design Tokens — Conecta Serviços
+ * Sistema visual proprietário: superfícies neutras, azul petróleo institucional,
+ * verde discreto para confirmação e hierarquia tipográfica editorial.
+ */
+:root {
+  /* Cores de marca */
+  --color-primary: #123f49;
+  --color-primary-hover: #0b3038;
+  --color-primary-soft: #edf4f4;
+  --color-primary-border: #bfd2d4;
+  --color-brand-warm: #c9774d;
+
+  --color-accent: #21856a;
+  --color-accent-hover: #176b55;
+  --color-accent-soft: #e9f4ef;
+
+  /* Superfícies */
+  --color-bg: #f4f6f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f8f7;
+  --color-border: #dde4e2;
+  --color-border-strong: #cbd5d2;
+
+  /* Textos */
+  --color-text: #1c2928;
+  --color-text-secondary: #52615f;
+  --color-text-muted: #72807e;
+  --color-text-inverse: #ffffff;
+
+  /* Estados semânticos */
+  --color-success: #21856a;
+  --color-success-soft: #e9f4ef;
+  --color-warning: #b66a20;
+  --color-warning-soft: #fff1df;
+  --color-danger: #b83a36;
+  --color-danger-soft: #fee2e2;
+  --color-info: #39768a;
+  --color-info-soft: #edf5f7;
+  --color-star: #d49a2f;
+
+  /* Tipografia */
+  --font-sans: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Raios de borda: compactos e consistentes */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Sombras discretas, sem profundidade artificial */
+  --shadow-xs: 0 1px 2px rgba(28, 41, 40, 0.04);
+  --shadow-sm: 0 2px 8px rgba(28, 41, 40, 0.06);
+  --shadow-md: 0 8px 20px rgba(28, 41, 40, 0.08);
+  --shadow-lg: 0 16px 32px rgba(28, 41, 40, 0.10);
+
+  /* Layout & z-index */
+  --container-max: 1160px;
+  --header-height: 60px;
+  --bottom-nav-height: 64px;
+  --z-header: 30;
+  --z-bottom-nav: 30;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Transições */
+  --transition-fast: 150ms ease;
+  --transition-normal: 220ms ease;
+}

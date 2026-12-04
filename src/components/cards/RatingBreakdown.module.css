@@ -1,0 +1,95 @@
+.emptyTitle {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.emptyText {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.bigScore {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.starsRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.starFilled {
+  color: var(--color-star);
+  fill: var(--color-star);
+}
+
+.total {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 36px 1fr 32px;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.barLabel {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.track {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-star);
+}
+
+.barCount {
+  text-align: right;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .wrapper {
+    grid-template-columns: 180px 1fr;
+    align-items: center;
+  }
+}

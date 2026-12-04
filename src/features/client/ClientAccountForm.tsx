@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, KeyRound, LogOut } from 'lucide-react';
 import { Avatar, Button, Card, Input } from '@/components/common';
@@ -6,9 +6,7 @@ import { ImageUploadInput } from '@/components/forms/ImageUploadInput';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { useLocationContext } from '@/contexts/LocationContext';
 import { updateClientAccount } from '@/services/clientService';
-import { listNeighborhoodsByCity } from '@/services/professionalsService';
 import { uploadUserImage } from '@/services/storageService';
-import type { Neighborhood } from '@/types/domain';
 import styles from './ClientAccountForm.module.css';
 
 export function ClientAccountForm() {
@@ -19,18 +17,12 @@ export function ClientAccountForm() {
   const [phone, setPhone] = useState(profile?.phone ?? '');
   const [whatsapp, setWhatsapp] = useState(profile?.whatsapp ?? '');
   const [cityId, setCityId] = useState(profile?.cityId || selectedCity.id);
-  const [neighborhoodId, setNeighborhoodId] = useState(profile?.neighborhoodId || '');
+  const neighborhoodId = profile?.neighborhoodId || null;
   const [avatarUrl, setAvatarUrl] = useState<string | null>(profile?.avatarUrl ?? null);
-  const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
 
   const [saving, setSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!cityId) return;
-    listNeighborhoodsByCity(cityId).then(setNeighborhoods);
-  }, [cityId]);
 
   async function handleAvatarUpload(files: File[]) {
     if (!user) return;
@@ -127,33 +119,11 @@ export function ClientAccountForm() {
               id="client-city"
               className={styles.select}
               value={cityId}
-              onChange={(e) => {
-                setCityId(e.target.value);
-                setNeighborhoodId('');
-              }}
+              onChange={(e) => setCityId(e.target.value)}
             >
               {cities.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}, {c.stateUf}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className={styles.field}>
-            <label htmlFor="client-neighborhood" className={styles.label}>
-              Bairro
-            </label>
-            <select
-              id="client-neighborhood"
-              className={styles.select}
-              value={neighborhoodId}
-              onChange={(e) => setNeighborhoodId(e.target.value)}
-            >
-              <option value="">Selecione (opcional)</option>
-              {neighborhoods.map((nb) => (
-                <option key={nb.id} value={nb.id}>
-                  {nb.name}
                 </option>
               ))}
             </select>

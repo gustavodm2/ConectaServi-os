@@ -5,28 +5,10 @@ import type { City, Neighborhood, PopularServiceSuggestion, ServiceCategory } fr
  * Contém apenas taxonomia de categorias, sugestões de busca e localizações iniciais.
  */
 export const REFERENCE_CITIES: City[] = [
-  { id: 'city-sp-sao-paulo', name: 'São Paulo', stateUf: 'SP', isActive: true },
-  { id: 'city-sp-campinas', name: 'Campinas', stateUf: 'SP', isActive: true },
-  { id: 'city-mg-belo-horizonte', name: 'Belo Horizonte', stateUf: 'MG', isActive: true },
-  { id: 'city-pr-curitiba', name: 'Curitiba', stateUf: 'PR', isActive: true },
-  { id: 'city-rj-rio-de-janeiro', name: 'Rio de Janeiro', stateUf: 'RJ', isActive: true },
+  { id: 'city-rs-santiago', name: 'Santiago', stateUf: 'RS', isActive: true },
 ];
 
-export const REFERENCE_NEIGHBORHOODS: Neighborhood[] = [
-  { id: 'nb-sp-pinheiros', cityId: 'city-sp-sao-paulo', name: 'Pinheiros', isActive: true },
-  { id: 'nb-sp-moema', cityId: 'city-sp-sao-paulo', name: 'Moema', isActive: true },
-  { id: 'nb-sp-tatuape', cityId: 'city-sp-sao-paulo', name: 'Tatuapé', isActive: true },
-  { id: 'nb-sp-perdizes', cityId: 'city-sp-sao-paulo', name: 'Perdizes', isActive: true },
-  { id: 'nb-sp-vila-mariana', cityId: 'city-sp-sao-paulo', name: 'Vila Mariana', isActive: true },
-  { id: 'nb-cps-cambui', cityId: 'city-sp-campinas', name: 'Cambuí', isActive: true },
-  { id: 'nb-cps-barao-geraldo', cityId: 'city-sp-campinas', name: 'Barão Geraldo', isActive: true },
-  { id: 'nb-bh-savassi', cityId: 'city-mg-belo-horizonte', name: 'Savassi', isActive: true },
-  { id: 'nb-bh-pampulha', cityId: 'city-mg-belo-horizonte', name: 'Pampulha', isActive: true },
-  { id: 'nb-cwb-batel', cityId: 'city-pr-curitiba', name: 'Batel', isActive: true },
-  { id: 'nb-cwb-agua-verde', cityId: 'city-pr-curitiba', name: 'Água Verde', isActive: true },
-  { id: 'nb-rj-tijuca', cityId: 'city-rj-rio-de-janeiro', name: 'Tijuca', isActive: true },
-  { id: 'nb-rj-botafogo', cityId: 'city-rj-rio-de-janeiro', name: 'Botafogo', isActive: true },
-];
+export const REFERENCE_NEIGHBORHOODS: Neighborhood[] = [];
 
 export const REFERENCE_CATEGORIES: ServiceCategory[] = [
   {

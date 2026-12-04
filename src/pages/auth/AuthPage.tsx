@@ -23,8 +23,8 @@ import {
   signInWithEmail,
   signUpWithEmail,
 } from '@/services/authService';
-import { listActiveCategories, listNeighborhoodsByCity } from '@/services/professionalsService';
-import type { Neighborhood, ServiceCategory } from '@/types/domain';
+import { listActiveCategories } from '@/services/professionalsService';
+import type { ServiceCategory } from '@/types/domain';
 import styles from './AuthPage.module.css';
 
 type AuthMode = 'login' | 'register' | 'recovery';
@@ -64,8 +64,7 @@ export function AuthPage() {
   const [phone, setPhone] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [cityId, setCityId] = useState(selectedCity.id);
-  const [neighborhoodId, setNeighborhoodId] = useState('');
-  const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
+  const neighborhoodId = '';
 
   // Campos específicos do profissional
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
@@ -78,10 +77,6 @@ export function AuthPage() {
   useEffect(() => {
     listActiveCategories().then(setCategories);
   }, []);
-
-  useEffect(() => {
-    listNeighborhoodsByCity(cityId).then(setNeighborhoods);
-  }, [cityId]);
 
   function switchMode(nextMode: AuthMode) {
     setMode(nextMode);
@@ -495,10 +490,7 @@ export function AuthPage() {
                     id="reg-city"
                     className={styles.select}
                     value={cityId}
-                    onChange={(e) => {
-                      setCityId(e.target.value);
-                      setNeighborhoodId('');
-                    }}
+                    onChange={(e) => setCityId(e.target.value)}
                   >
                     {cities.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -508,24 +500,6 @@ export function AuthPage() {
                   </select>
                 </div>
 
-                <div className={styles.selectField}>
-                  <label htmlFor="reg-neighborhood" className={styles.selectLabel}>
-                    Bairro
-                  </label>
-                  <select
-                    id="reg-neighborhood"
-                    className={styles.select}
-                    value={neighborhoodId}
-                    onChange={(e) => setNeighborhoodId(e.target.value)}
-                  >
-                    <option value="">Selecione (opcional)</option>
-                    {neighborhoods.map((nb) => (
-                      <option key={nb.id} value={nb.id}>
-                        {nb.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
               </div>
 
               {requestedRole === 'professional' && (

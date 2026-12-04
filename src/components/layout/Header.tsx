@@ -8,13 +8,11 @@ import { LocationModal } from './LocationModal';
 import styles from './Header.module.css';
 
 export function Header() {
-  const { selectedCity, selectedNeighborhood } = useLocationContext();
+  const { selectedCity } = useLocationContext();
   const { isAuthenticated, profile } = useAuthContext();
   const [locationOpen, setLocationOpen] = useState(false);
 
-  const locationText = selectedNeighborhood
-    ? `${selectedNeighborhood.name} · ${selectedCity.name}`
-    : `${selectedCity.name}, ${selectedCity.stateUf}`;
+  const locationText = `${selectedCity.name}, ${selectedCity.stateUf}`;
 
   const firstName = profile?.fullName.split(' ')[0] || 'Minha conta';
 

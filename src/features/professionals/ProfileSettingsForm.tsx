@@ -7,12 +7,11 @@ import {
   saveProfessionalProfile,
   type OwnProfessionalProfile,
 } from '@/services/professionalDashboardService';
-import { listActiveCategories, listNeighborhoodsByCity } from '@/services/professionalsService';
+import { listActiveCategories } from '@/services/professionalsService';
 import { uploadUserImage } from '@/services/storageService';
 import type {
   AttendanceType,
   AvailabilityStatus,
-  Neighborhood,
   ServiceCategory,
 } from '@/types/domain';
 import styles from './ProfileSettingsForm.module.css';
@@ -31,7 +30,7 @@ export function ProfileSettingsForm({ profile, onSaved }: ProfileSettingsFormPro
     profile.experienceYears !== null ? String(profile.experienceYears) : '',
   );
   const [cityId, setCityId] = useState(profile.cityId || cities[0]?.id || '');
-  const [neighborhoodId, setNeighborhoodId] = useState(profile.neighborhoodId || '');
+  const neighborhoodId = profile.neighborhoodId || null;
   const [serviceAreaDescription, setServiceAreaDescription] = useState(
     profile.serviceAreaDescription,
   );
@@ -48,7 +47,6 @@ export function ProfileSettingsForm({ profile, onSaved }: ProfileSettingsFormPro
   const [selectedCategories, setSelectedCategories] = useState<string[]>(profile.categoryIds);
 
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
-  const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
   const [saving, setSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -56,11 +54,6 @@ export function ProfileSettingsForm({ profile, onSaved }: ProfileSettingsFormPro
   useEffect(() => {
     listActiveCategories().then(setCategories);
   }, []);
-
-  useEffect(() => {
-    if (!cityId) return;
-    listNeighborhoodsByCity(cityId).then(setNeighborhoods);
-  }, [cityId]);
 
   function toggleCategory(catId: string) {
     setSelectedCategories((prev) =>
@@ -223,33 +216,11 @@ export function ProfileSettingsForm({ profile, onSaved }: ProfileSettingsFormPro
               id="prof-city"
               className={styles.select}
               value={cityId}
-              onChange={(e) => {
-                setCityId(e.target.value);
-                setNeighborhoodId('');
-              }}
+              onChange={(e) => setCityId(e.target.value)}
             >
               {cities.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}, {c.stateUf}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className={styles.field}>
-            <label htmlFor="prof-neighborhood" className={styles.label}>
-              Bairro base
-            </label>
-            <select
-              id="prof-neighborhood"
-              className={styles.select}
-              value={neighborhoodId}
-              onChange={(e) => setNeighborhoodId(e.target.value)}
-            >
-              <option value="">Todos os bairros</option>
-              {neighborhoods.map((n) => (
-                <option key={n.id} value={n.id}>
-                  {n.name}
                 </option>
               ))}
             </select>

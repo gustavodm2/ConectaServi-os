@@ -7,12 +7,10 @@ import { useLocationContext } from '@/contexts/LocationContext';
 import { useDebounce } from '@/hooks/useDebounce';
 import {
   listActiveCategories,
-  listNeighborhoodsByCity,
   searchProfessionals,
 } from '@/services/professionalsService';
 import type {
   AttendanceType,
-  Neighborhood,
   PriceRangeFilter,
   ProfessionalSearchFilters,
   ProfessionalSortOption,
@@ -24,7 +22,6 @@ import styles from './SearchPage.module.css';
 interface FiltersPanelProps {
   filters: ProfessionalSearchFilters;
   categories: ServiceCategory[];
-  neighborhoods: Neighborhood[];
   cities: Array<{ id: string; name: string; stateUf: string }>;
   onChange: (patch: Partial<ProfessionalSearchFilters>) => void;
   onReset: () => void;
@@ -33,7 +30,6 @@ interface FiltersPanelProps {
 function FiltersPanel({
   filters,
   categories,
-  neighborhoods,
   cities,
   onChange,
   onReset,
@@ -72,25 +68,6 @@ function FiltersPanel({
           {cities.map((city) => (
             <option key={city.id} value={city.id}>
               {city.name}, {city.stateUf}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className={styles.filterField}>
-        <label htmlFor="filter-neighborhood" className={styles.filterLabel}>
-          Bairro
-        </label>
-        <select
-          id="filter-neighborhood"
-          className={styles.select}
-          value={filters.neighborhoodId}
-          onChange={(e) => onChange({ neighborhoodId: e.target.value })}
-        >
-          <option value="">Todos os bairros</option>
-          {neighborhoods.map((nb) => (
-            <option key={nb.id} value={nb.id}>
-              {nb.name}
             </option>
           ))}
         </select>
@@ -170,7 +147,6 @@ export function SearchPage() {
   const { cities, selectedCity } = useLocationContext();
 
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
-  const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
   const [results, setResults] = useState<PublicProfessionalSummary[]>([]);
   const [total, setTotal] = useState(0);
   const [backendConfigured, setBackendConfigured] = useState(true);
@@ -230,10 +206,6 @@ export function SearchPage() {
   }, []);
 
   useEffect(() => {
-    listNeighborhoodsByCity(filters.cityId).then(setNeighborhoods);
-  }, [filters.cityId]);
-
-  useEffect(() => {
     let active = true;
     setIsLoading(true);
     setErrorMessage(null);
@@ -260,7 +232,6 @@ export function SearchPage() {
 
   const activeFilterCount = [
     filters.categorySlug,
-    filters.neighborhoodId,
     filters.minRating !== null ? 'rating' : '',
     filters.priceRange !== 'all' ? filters.priceRange : '',
     filters.attendanceType !== 'all' ? filters.attendanceType : '',
@@ -328,7 +299,6 @@ export function SearchPage() {
             <FiltersPanel
               filters={filters}
               categories={categories}
-              neighborhoods={neighborhoods}
               cities={cities}
               onChange={updateFilters}
               onReset={resetFilters}
@@ -411,7 +381,6 @@ export function SearchPage() {
         <FiltersPanel
           filters={filters}
           categories={categories}
-          neighborhoods={neighborhoods}
           cities={cities}
           onChange={updateFilters}
           onReset={resetFilters}

@@ -7,10 +7,8 @@ import { useAuthContext } from '@/contexts/AuthContext';
 import { useLocationContext } from '@/contexts/LocationContext';
 import { validateQuoteRequest } from '@/features/requests/validation';
 import { createServiceRequest } from '@/services/clientService';
-import { listNeighborhoodsByCity } from '@/services/professionalsService';
 import { uploadUserImage } from '@/services/storageService';
 import type {
-  Neighborhood,
   PreferredPeriod,
   ProfessionalProfileDetail,
   ServiceItem,
@@ -38,8 +36,7 @@ export function RequestQuoteModal({
   const [description, setDescription] = useState('');
   const [addressSummary, setAddressSummary] = useState('');
   const [cityId, setCityId] = useState(profile?.cityId || selectedCity.id);
-  const [neighborhoodId, setNeighborhoodId] = useState(profile?.neighborhoodId || '');
-  const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
+  const neighborhoodId = profile?.neighborhoodId || null;
   const [desiredDate, setDesiredDate] = useState('');
   const [preferredPeriod, setPreferredPeriod] = useState<PreferredPeriod>('flexible');
   const [additionalNotes, setAdditionalNotes] = useState('');
@@ -61,11 +58,6 @@ export function RequestQuoteModal({
     setErrorMessage(null);
     setCreatedRequestId(null);
   }, [isOpen, initialService]);
-
-  useEffect(() => {
-    if (!cityId) return;
-    listNeighborhoodsByCity(cityId).then(setNeighborhoods);
-  }, [cityId]);
 
   async function handleUploadPhotos(files: File[]) {
     if (!user) return;
@@ -213,33 +205,11 @@ export function RequestQuoteModal({
                 id="req-city"
                 className={styles.select}
                 value={cityId}
-                onChange={(e) => {
-                  setCityId(e.target.value);
-                  setNeighborhoodId('');
-                }}
+                onChange={(e) => setCityId(e.target.value)}
               >
                 {cities.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}, {c.stateUf}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className={styles.field}>
-              <label htmlFor="req-neighborhood" className={styles.label}>
-                Bairro
-              </label>
-              <select
-                id="req-neighborhood"
-                className={styles.select}
-                value={neighborhoodId}
-                onChange={(e) => setNeighborhoodId(e.target.value)}
-              >
-                <option value="">Selecione (opcional)</option>
-                {neighborhoods.map((nb) => (
-                  <option key={nb.id} value={nb.id}>
-                    {nb.name}
                   </option>
                 ))}
               </select>

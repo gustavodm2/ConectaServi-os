@@ -88,7 +88,7 @@ function DiscoverySection({
 
 export function HomePage() {
   const navigate = useNavigate();
-  const { selectedCity, selectedNeighborhood } = useLocationContext();
+  const { selectedCity } = useLocationContext();
 
   const [query, setQuery] = useState('');
   const [locationModalOpen, setLocationModalOpen] = useState(false);
@@ -130,13 +130,10 @@ export function HomePage() {
     const params = new URLSearchParams();
     if (query.trim()) params.set('q', query.trim());
     params.set('cidade', selectedCity.id);
-    if (selectedNeighborhood) params.set('bairro', selectedNeighborhood.id);
     navigate(`/buscar?${params.toString()}`);
   }
 
-  const locationSummary = selectedNeighborhood
-    ? `${selectedNeighborhood.name}, ${selectedCity.name} - ${selectedCity.stateUf}`
-    : `${selectedCity.name} - ${selectedCity.stateUf}`;
+  const locationSummary = `${selectedCity.name} - ${selectedCity.stateUf}`;
 
   return (
     <div className="container">
@@ -243,13 +240,11 @@ export function HomePage() {
       <DiscoverySection
         title="Profissionais próximos"
         subtitle={
-          selectedNeighborhood
-            ? `Profissionais que atendem ${selectedNeighborhood.name} e região`
-            : `Profissionais atuando em ${selectedCity.name}`
+          `Profissionais atuando em ${selectedCity.name}`
         }
         items={nearby}
         isLoading={isLoading}
-        viewAllTo={`/buscar?cidade=${encodeURIComponent(selectedCity.id)}${selectedNeighborhood ? `&bairro=${encodeURIComponent(selectedNeighborhood.id)}` : ''}`}
+        viewAllTo={`/buscar?cidade=${encodeURIComponent(selectedCity.id)}`}
         emptyTitle="Sem profissionais próximos carregados no momento"
         emptyDescription="Amplie o bairro ou altere a cidade para encontrar profissionais disponíveis."
       />

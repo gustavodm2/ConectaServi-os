@@ -4,31 +4,9 @@
 
 insert into public.cities (id, name, state_uf, is_active)
 values
-  ('city-sp-sao-paulo', 'São Paulo', 'SP', true),
-  ('city-sp-campinas', 'Campinas', 'SP', true),
-  ('city-mg-belo-horizonte', 'Belo Horizonte', 'MG', true),
-  ('city-pr-curitiba', 'Curitiba', 'PR', true),
-  ('city-rj-rio-de-janeiro', 'Rio de Janeiro', 'RJ', true)
+  ('city-rs-santiago', 'Santiago', 'RS', true)
 on conflict (id) do update
 set name = excluded.name, state_uf = excluded.state_uf, is_active = excluded.is_active;
-
-insert into public.neighborhoods (id, city_id, name, is_active)
-values
-  ('nb-sp-pinheiros', 'city-sp-sao-paulo', 'Pinheiros', true),
-  ('nb-sp-moema', 'city-sp-sao-paulo', 'Moema', true),
-  ('nb-sp-tatuape', 'city-sp-sao-paulo', 'Tatuapé', true),
-  ('nb-sp-perdizes', 'city-sp-sao-paulo', 'Perdizes', true),
-  ('nb-sp-vila-mariana', 'city-sp-sao-paulo', 'Vila Mariana', true),
-  ('nb-cps-cambui', 'city-sp-campinas', 'Cambuí', true),
-  ('nb-cps-barao-geraldo', 'city-sp-campinas', 'Barão Geraldo', true),
-  ('nb-bh-savassi', 'city-mg-belo-horizonte', 'Savassi', true),
-  ('nb-bh-pampulha', 'city-mg-belo-horizonte', 'Pampulha', true),
-  ('nb-cwb-batel', 'city-pr-curitiba', 'Batel', true),
-  ('nb-cwb-agua-verde', 'city-pr-curitiba', 'Água Verde', true),
-  ('nb-rj-tijuca', 'city-rj-rio-de-janeiro', 'Tijuca', true),
-  ('nb-rj-botafogo', 'city-rj-rio-de-janeiro', 'Botafogo', true)
-on conflict (id) do update
-set city_id = excluded.city_id, name = excluded.name, is_active = excluded.is_active;
 
 insert into public.service_categories (id, name, slug, icon_name, description, sort_order, is_active)
 values

@@ -12,10 +12,7 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
   const {
     cities,
     selectedCity,
-    neighborhoodsForCity,
-    selectedNeighborhood,
     setSelectedCityId,
-    setSelectedNeighborhoodId,
   } = useLocationContext();
 
   return (
@@ -45,31 +42,6 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
         </div>
       </div>
 
-      <div className={styles.section}>
-        <h3 className={styles.sectionTitle}>Bairro em {selectedCity.name} (opcional)</h3>
-        <div className={styles.chipGrid}>
-          <button
-            type="button"
-            onClick={() => setSelectedNeighborhoodId(null)}
-            className={`${styles.chip} ${selectedNeighborhood === null ? styles.chipActive : ''}`}
-          >
-            Todos os bairros
-          </button>
-          {neighborhoodsForCity.map((nb) => {
-            const active = selectedNeighborhood?.id === nb.id;
-            return (
-              <button
-                key={nb.id}
-                type="button"
-                onClick={() => setSelectedNeighborhoodId(nb.id)}
-                className={`${styles.chip} ${active ? styles.chipActive : ''}`}
-              >
-                {nb.name}
-              </button>
-            );
-          })}
-        </div>
-      </div>
 
       <div className={styles.footer}>
         <Button variant="primary" fullWidth onClick={onClose}>
